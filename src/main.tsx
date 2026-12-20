@@ -1,3 +1,5 @@
+import { Project } from "./Project";
+import { Files } from "lucide-react";
 import { News, type NewsItem } from "./News";
 import { Newspaper } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -45,6 +47,7 @@ const pages = [
   "Học phần",
   "Ghi chú & tài liệu",
   "Tin DUE",
+  "Hồ sơ dự án",
 ];
 const icons = [
   LayoutGrid,
@@ -52,6 +55,7 @@ const icons = [
   GraduationCap,
   NotebookPen,
   Newspaper,
+  Files,
 ];
 const palette = ["#436de1", "#9562ce", "#e3893d", "#12a18d", "#db6485"];
 const short = (d: string) => d.slice(8, 10) + "/" + d.slice(5, 7);
@@ -75,7 +79,7 @@ function App() {
     today = now.slice(0, 10);
   const [date, setDate] = useState(today),
     [weekly, setWeekly] = useState(false);
-  const [page, setPage] = useState(0),
+  const [page, setPage] = useState(window.location.hash === "#ba" ? 5 : 0),
     [filter, setFilter] = useState(""),
     [phase, setPhase] = useState("");
   const [menu, setMenu] = useState(false),
@@ -132,6 +136,7 @@ function App() {
   function go(p: number, id = "") {
     setMenu(false);
     setPage(p);
+    if (p === 5 || window.location.hash === "#ba") window.history.replaceState(null, "", p === 5 ? "#ba" : window.location.pathname + window.location.search);
     setFilter(id);
     setPhase("");
     window.scrollTo(0, 0);
@@ -485,6 +490,7 @@ function App() {
             <PanelLeft />
           </button>
           <h1>{pages[page]}</h1>
+          {page === 5 ? <button className="link" onClick={() => go(0)}>Tổng quan</button> :
           <button
             className="primary"
             onClick={() =>
@@ -500,7 +506,9 @@ function App() {
                 ? "Thêm ghi chú"
                 : "Thêm việc"}
           </button>
+          }
         </header>
+        {page === 5 && <Project />}
         {page === 4 && (
           <News
             full={page === 4}
