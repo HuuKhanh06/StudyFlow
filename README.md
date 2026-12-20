@@ -19,3 +19,9 @@ Dữ liệu giả lập được tạo theo ngày Việt Nam khi mở lần đ�
 Vercel dùng Vite, thư mục gốc ./, lệnh npm run build và đầu ra dist. Không cần biến môi trường. Chỉ triển khai sau khi duyệt thay đổi. Khi cần quay lại, hoàn tác PR hoặc dùng bản triển khai tốt trước đó.
 
 Sau khi nghiệm thu giao diện, đánh giá API Django REST Framework và PostgreSQL trên một dự án Supabase riêng, có xác thực và kiểm tra phân quyền trước khi dùng dữ liệu thật.
+
+## 0.2.0 · Tin DUE
+
+Chạy với Vercel để có GET /api/news. Vite chạy riêng chỉ có giao diện và đường dẫn nguồn. Máy chủ đọc ba trang công khai khi được yêu cầu, không dùng tài khoản. Bộ nhớ đệm CDN 30 phút. Chỉ phân loại tiêu đề liên kết nhận diện được từ HTML tĩnh, không xác minh danh sách đính kèm, hạn, điều kiện hay tư cách cá nhân. Trang cần JavaScript hoặc chặn máy chủ có thể không trả về tin. Dùng đường dẫn nguồn khi đó.
+
+Từ khóa phân cách bằng dấu phẩy được lưu cục bộ. Để thử, mở Tin DUE, chọn Thêm việc ở một bài, xác nhận hạn, lưu rồi tải lại. Kiểm tra liên kết và nhãn Đã thêm việc. Không nhập thông tin cá nhân vào bản mẫu.
