@@ -16,11 +16,12 @@ export const kinds = [
   "Đồ án",
   "Kiểm tra",
   "Nội dung tuần",
+  "Tin DUE",
   "Ghi chú",
   "Tài liệu",
   "Repository",
 ];
-export const isTask = (x: Item) => kinds.slice(0, 5).includes(x.kind);
+export const isTask = (x: Item) => kinds.slice(0, 6).includes(x.kind);
 export const offset = 7 * 3600000;
 export function clock(time = Date.now()) {
   return new Date(time + offset).toISOString().slice(0, 16);

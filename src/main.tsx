@@ -1,3 +1,5 @@
+import { News, type NewsItem } from "./News";
+import { Newspaper } from "lucide-react";
 import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -37,8 +39,20 @@ import {
 import { browserStore } from "./storage.ts";
 import "./style.css";
 
-const pages = ["Tổng quan", "Việc cần làm", "Học phần", "Ghi chú & tài liệu"];
-const icons = [LayoutGrid, SquareCheckBig, GraduationCap, NotebookPen];
+const pages = [
+  "Tổng quan",
+  "Việc cần làm",
+  "Học phần",
+  "Ghi chú & tài liệu",
+  "Tin DUE",
+];
+const icons = [
+  LayoutGrid,
+  SquareCheckBig,
+  GraduationCap,
+  NotebookPen,
+  Newspaper,
+];
 const palette = ["#436de1", "#9562ce", "#e3893d", "#12a18d", "#db6485"];
 const short = (d: string) => d.slice(8, 10) + "/" + d.slice(5, 7);
 const status = ["Chưa bắt đầu", "Đang làm", "Hoàn thành"];
@@ -77,7 +91,9 @@ function App() {
   const { items, courses } = data;
   const find = (id: string) => courses.find((c) => c.id === id);
   const color = (id: string) =>
-    palette[courses.findIndex((c) => c.id === id) % palette.length];
+    id === "due"
+      ? "#148474"
+      : palette[courses.findIndex((c) => c.id === id) % palette.length];
   const dates = week(date),
     active = find(filter);
   const tasks = items.filter(isTask);
@@ -120,20 +136,20 @@ function App() {
     setPhase("");
     window.scrollTo(0, 0);
   }
-  function create(note = false) {
+  function create(note = false, news?: NewsItem) {
     if (!courses.length) {
       setDraft({ id: uid(), name: "", code: "" });
       return;
     }
     setDraft({
       id: uid(),
-      course: filter || courses[0].id,
-      title: "",
-      kind: kinds[note ? 5 : 0],
+      course: news ? "due" : filter || courses[0].id,
+      title: news?.title || "",
+      kind: news ? "Tin DUE" : kinds[note ? 6 : 0],
       body: "",
-      url: "",
+      url: news?.url || "",
       progress: 0,
-      due: (page === 0 ? date : today) + "T20:00",
+      due: news ? "" : (page === 0 ? date : today) + "T20:00",
     });
   }
   function list(values: Item[]) {
@@ -166,7 +182,7 @@ function App() {
             <strong className={complete ? "strike" : ""}>{x.title}</strong>
             <small>
               <i style={{ background: color(x.course) }} />
-              {find(x.course)?.name} · {x.kind}{" "}
+              {find(x.course)?.name || "Toàn trường"} · {x.kind}{" "}
               {state(x) === 1 && "· " + x.progress + "%"}
             </small>
             {!task && x.body && <span>{x.body}</span>}
@@ -260,6 +276,7 @@ function App() {
                 value={draft.course}
                 onChange={(e) => setDraft({ ...draft, course: e.target.value })}
               >
+                <option value="due">Toàn trường</option>
                 {courses.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name} · {c.code}
@@ -274,7 +291,7 @@ function App() {
                 onChange={(e) => setDraft({ ...draft, kind: e.target.value })}
               >
                 {kinds
-                  .filter((_, i) => i < 5 === isTask(draft))
+                  .filter((_, i) => i < 6 === isTask(draft))
                   .map((k) => (
                     <option key={k}>{k}</option>
                   ))}
@@ -382,6 +399,7 @@ function App() {
       onChange={(e) => setFilter(e.target.value)}
     >
       <option value="">Mọi học phần</option>
+      <option value="due">Toàn trường</option>
       {courses.map((c) => (
         <option key={c.id} value={c.id}>
           {c.name} · {c.code}
@@ -438,7 +456,7 @@ function App() {
           </button>
         ))}
         <footer>
-          <strong>Phiên bản mẫu · 0.1.0</strong>
+          <strong>Phiên bản mẫu · 0.2.0</strong>
           <small>Lưu trên trình duyệt này</small>
           <button
             onClick={() => {
@@ -483,6 +501,14 @@ function App() {
                 : "Thêm việc"}
           </button>
         </header>
+        {page === 4 && (
+          <News
+            full={page === 4}
+            open={() => go(4)}
+            saved={tasks.map((t) => t.url)}
+            add={(n) => create(false, n)}
+          />
+        )}
         {error && <p role="alert">{error}</p>}
         {page === 0 && (
           <>
@@ -516,6 +542,12 @@ function App() {
                 cần hoàn thành.
               </span>
             </article>
+            <News
+              full={false}
+              open={() => go(4)}
+              saved={tasks.map((t) => t.url)}
+              add={(n) => create(false, n)}
+            />
             <section>
               <div className="line calendar">
                 <h2>

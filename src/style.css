@@ -490,3 +490,47 @@ label > * {
     flex: none;
   }
 }
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px;
+  margin: 16px 0;
+}
+.columns h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.story {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f3f6ff;
+  margin-bottom: 8px;
+}
+.columns > div + div .story {
+  background: #edf9f6;
+}
+.story a {
+  color: inherit;
+  justify-content: space-between;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.story button {
+  font-size: 13px;
+  padding: 4px;
+  color: var(--blue);
+  gap: 3px;
+}
+.bulletin .row {
+  margin-top: 12px;
+}
+.bulletin input[type="search"] {
+  flex: 1;
+  min-width: 145px;
+}
+.bulletin .line {
+  flex-wrap: wrap;
+}
+.bulletin small {
+  flex-wrap: wrap;
+}
