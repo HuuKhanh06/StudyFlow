@@ -11,3 +11,6 @@ jobs:
         with:
           persist-credentials: false
       - run: node tools/check.mjs
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
