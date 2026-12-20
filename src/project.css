@@ -1,0 +1,7 @@
+.roadmap article p {max-width:45%;margin:8px 0}
+.roadmap details {border-top:var(--rule);padding:16px 0}
+.roadmap summary {cursor:pointer;color:#2447a4;font-weight:700}
+.roadmap summary span {display:inline-block;margin-left:8px;border-radius:8px;padding:4px 9px;background:#e7f6f2;color:#176657;font-size:13px}
+.roadmap details p {border-left:3px solid #ccdafa;padding-left:12px;max-width:78ch}
+.roadmap details a {width:fit-content}
+@media(max-width:790px){.roadmap article{background-image:none;padding-bottom:18px}.roadmap article p{max-width:100%}.roadmap summary span{display:block;width:fit-content;margin:6px 0 0 16px}}
